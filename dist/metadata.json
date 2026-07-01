@@ -1,0 +1,271 @@
+{
+  "name": "On Scroll Typography",
+  "slug": "on-scroll-typography",
+  "version": 1,
+  "description": "A headline whose transform is driven by scroll progress through the viewport \u2014 pick an animation flavour (scale / rotate / slide / blur / combo), tune the scroll window, and the headline does the rest.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "scroll",
+    "kinetic",
+    "typography"
+  ],
+  "category": "Typography",
+  "featured": true,
+  "dateCreated": 1781222400000,
+  "poster": "/images/heroes/on-scroll-typography.png",
+  "install": {
+    "package": "@crazygl/hero-on-scroll-typography"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1200,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": false,
+    "usesWebGL": false,
+    "usesThree": false,
+    "pointerTracking": false,
+    "resizeTracking": true,
+    "scrollTracking": true,
+    "supportsImages": false,
+    "supportsTransparency": true,
+    "interactive": false,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "scroll",
+      "none"
+    ],
+    "interactivity": "scroll",
+    "scrollEffect": true
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "kinetic"
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": ""
+          }
+        ]
+      },
+      {
+        "label": "Animation",
+        "fields": [
+          {
+            "id": "animation",
+            "label": "Animation",
+            "type": "select",
+            "default": "combo",
+            "options": [
+              {
+                "label": "Combo (scale + slide + rotate + blur)",
+                "value": "combo"
+              },
+              {
+                "label": "Scale",
+                "value": "scale"
+              },
+              {
+                "label": "Rotate",
+                "value": "rotate"
+              },
+              {
+                "label": "Slide",
+                "value": "slide"
+              },
+              {
+                "label": "Blur",
+                "value": "blur"
+              },
+              {
+                "label": "Fade",
+                "value": "fade"
+              }
+            ]
+          },
+          {
+            "id": "scaleAmount",
+            "label": "Scale amount",
+            "type": "slider",
+            "default": 2.4,
+            "min": 1,
+            "max": 5,
+            "step": 0.05,
+            "showWhen": {
+              "animation": [
+                "combo",
+                "scale"
+              ]
+            }
+          },
+          {
+            "id": "rotateAmount",
+            "label": "Rotation (deg)",
+            "type": "slider",
+            "default": 22,
+            "min": 0,
+            "max": 180,
+            "step": 1,
+            "unit": "\u00b0",
+            "showWhen": {
+              "animation": [
+                "combo",
+                "rotate"
+              ]
+            }
+          },
+          {
+            "id": "slideAmount",
+            "label": "Slide (px)",
+            "type": "slider",
+            "default": 220,
+            "min": 0,
+            "max": 800,
+            "step": 5,
+            "unit": "px",
+            "showWhen": {
+              "animation": [
+                "combo",
+                "slide"
+              ]
+            }
+          },
+          {
+            "id": "blurAmount",
+            "label": "Blur (px)",
+            "type": "slider",
+            "default": 14,
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "unit": "px",
+            "showWhen": {
+              "animation": [
+                "combo",
+                "blur"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "label": "Scroll window",
+        "fields": [
+          {
+            "id": "scrollStart",
+            "label": "Start (%)",
+            "type": "slider",
+            "default": 15,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "description": "Scroll progress at which the effect starts. 0% = element just entering viewport, 100% = element just exiting.",
+            "showWhen": {
+              "interactivity": "scroll"
+            }
+          },
+          {
+            "id": "scrollEnd",
+            "label": "End (%)",
+            "type": "slider",
+            "default": 70,
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "description": "Scroll progress at which the effect completes.",
+            "showWhen": {
+              "interactivity": "scroll"
+            }
+          },
+          {
+            "id": "autoplaySeconds",
+            "label": "Autoplay duration (s)",
+            "type": "slider",
+            "default": 4,
+            "min": 1,
+            "max": 20,
+            "step": 0.5,
+            "unit": "s",
+            "description": "Length of one autoplay sweep.",
+            "showWhen": {
+              "interactivity": "none"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Typography",
+        "fields": [
+          {
+            "id": "textColor",
+            "label": "Text colour",
+            "type": "color",
+            "default": "#ffffff"
+          },
+          {
+            "id": "subColor",
+            "label": "Subheading colour",
+            "type": "color",
+            "default": "#9aa1ad"
+          },
+          {
+            "id": "fontSize",
+            "label": "Font size",
+            "type": "slider",
+            "default": 140,
+            "min": 40,
+            "max": 280,
+            "step": 1,
+            "unit": "px"
+          },
+          {
+            "id": "headingFontFamily",
+            "label": "Font",
+            "type": "font",
+            "default": "Inter"
+          },
+          {
+            "id": "headingFontWeight",
+            "label": "Weight",
+            "type": "slider",
+            "default": 800,
+            "min": 100,
+            "max": 900,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "label": "Backdrop",
+        "fields": [
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          },
+          {
+            "id": "bgColor",
+            "label": "Background",
+            "type": "color",
+            "default": "#0a0c14"
+          }
+        ]
+      }
+    ]
+  }
+}
